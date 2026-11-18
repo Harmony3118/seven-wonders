@@ -2,7 +2,7 @@
 import { computed, onMounted } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import CarteView from '../components/CarteAge.vue'
-import type { Age } from '../../../shared/types'
+import type { Age } from '../../../shared/types.ts'
 import { useGameStore } from '@/stores/game.ts'
 
 const route = useRoute()

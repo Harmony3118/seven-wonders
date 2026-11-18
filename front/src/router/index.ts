@@ -32,7 +32,7 @@ const router = createRouter({
       // path: '/game/:token',
       path: '/game',
       name: 'player-game',
-      component: () => import('../views/GameView.vue'),
+      component: () => import('../views/PlayersView.vue'),
     },
   ],
 })
