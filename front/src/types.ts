@@ -3,14 +3,15 @@ export type GameConfiguration = {
   extensions: string[]
 }
 
-export type PlayerBagde = {
-  playerId: number
-  token: string
-}
-
 export type CreateGameResponse = {
-  gameId: string
-  players: PlayerBagde[]
+  players: { playerId: number; token: string }[]
 }
 
-export type Identity = PlayerBagde & { gameId: string }
+export type Identity = { token: string }
+
+export type PlayerView = {
+  // gameId: string
+  playerId: number
+  // playerCount: number
+  // extensions: string[]
+}

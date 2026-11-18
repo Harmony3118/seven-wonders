@@ -24,20 +24,17 @@ const router = createRouter({
       component: () => import('../views/NewGameView.vue'),
     },
     {
-      path: '/game/:gameId/:playerId/:token',
+      path: '/join/:token',
+      name: 'join',
+      component: () => import('../views/JoinView.vue'),
+    },
+    {
+      // path: '/game/:token',
+      path: '/game',
       name: 'player-game',
       component: () => import('../views/GameView.vue'),
-    }
+    },
   ],
-})
-
-router.beforeEach((to) => {
-  if (to.name === 'game') {
-    const gameStore = useGameStore()
-    if (!gameStore.isCurrentGame(to.params.id as string)) {
-      return { name: 'new-game' }
-    }
-  }
 })
 
 export default router

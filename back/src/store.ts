@@ -1,5 +1,6 @@
 import type { GameSession } from './game/types'
 
-export const games = new Map<string, GameSession>()
+let currentGame: GameSession | null = null
 
-console.log(games.size)
+export const getGame = () => currentGame
+export const setGame = (game: GameSession) => { currentGame = game }

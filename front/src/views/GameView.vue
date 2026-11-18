@@ -1,38 +1,31 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
-// import { gameSession, hasGameSession } from '@/stores/game'
+import { computed, onMounted } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import CarteView from '../components/CarteAge.vue'
 import type { Age } from '../../../shared/types'
+import { useGameStore } from '@/stores/game.ts'
 
 const route = useRoute()
-const gameId = computed(() => String(route.params.gameId))
-const playerId = computed(() => Number(route.params.playerId))
+const store = useGameStore()
 // const isKnownGame = computed(() => hasGameSession(gameId.value))
 const isKnownGame = true
 
 const nb_carte_tour = 7
 const nb_cartes_totale = 7
 // const i_départ = ((playerId.value + nb_carte_tour) % gameSession.playerCount) * nb_cartes_totale
+
+onMounted(async () => {
+  await store.loadView()
+})
 </script>
 
 <template>
   <div v-if="isKnownGame">
     <!-- <p>Partie {{ gameSession.id }}</p> -->
-    <h1>Joueur {{ playerId }}</h1>
+    <h1>Joueur {{ store.view ? store.view.playerId : '-1' }}</h1>
+    <!-- <h1>Joueur {{ store }}</h1> -->
     <p>À toi de jouer.</p>
-    <!-- <p>Joueurs dans la partie : {{ gameSession.players?.join(', ') }}</p> -->
-    <!-- <nav aria-label="Pages des joueurs">
-      <RouterLink
-        v-for="player in gameSession.players"
-        :key="player"
-        :to="{ name: 'player-game', params: { gameId, playerId: player } }"
-        target="_blank"
-        rel="noopener"
-      >
-        Joueur {{ player }}
-      </RouterLink>
-    </nav> -->
+
     <div v-for="age in 3">
       <h2>Carte de l'age {{ age }}</h2>
       <div

@@ -2,7 +2,7 @@ import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import * as gameApi from '@/services/gameApi'
 import { loadIdentity, saveIdentity } from '@/services/identityStorage'
-import type { CreateGameResponse, GameConfiguration, Identity } from '@/types'
+import type { CreateGameResponse, GameConfiguration, Identity, PlayerView } from '@/types'
 
 export const useGameStore = defineStore('game', () => {
   // Etat
@@ -22,7 +22,7 @@ export const useGameStore = defineStore('game', () => {
     try {
       const created = await gameApi.createGame(config)
       const me = created.players[0]
-      setIdentity({ gameId: created.gameId, playerId: me.playerId, token: me.token })
+      setIdentity({ token: me.token })
       return created
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Erreur inconnue'
@@ -32,9 +32,18 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  function isCurrentGame(gameId: string): boolean {
-    return identity.value?.gameId === gameId
+  const view = ref<PlayerView | null>(null)
+
+  async function loadView() {
+    if (!identity.value) return
+    error.value = null
+    try {
+      console.log(identity.value)
+      view.value = await gameApi.fetchView(identity.value.token)
+    } catch (e) {
+      error.value = e instanceof Error ? e.message : 'Erreur inconnue'
+    }
   }
 
-  return { identity, loading, error, createGame, setIdentity, isCurrentGame }
+  return { identity, loading, error, view, createGame, setIdentity, loadView }
 })

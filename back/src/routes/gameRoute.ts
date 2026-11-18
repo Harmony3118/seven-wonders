@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import { GameConfiguration } from '../game/types'
 import { createGame } from '../game/createGame'
-import { games } from '../store'
+import { setGame, getGame } from '../store'
 
 const router = Router()
 
@@ -29,21 +29,18 @@ function parseConfiguration(body: unknown): GameConfiguration | null {
   return { playerCount, extensions }
 }
 
-// POST /games
-router.post('/', (requete, response) => {
-  const config = parseConfiguration(requete.body)
+// POST /game
+router.post('/', (req, res) => {
+  const config = parseConfiguration(req.body)
   if (!config) {
-    response.status(400).json({ error: 'Configuration invalide' })
+    res.status(400).json({ error: 'Configuration invalide' })
     return
   }
 
   const game = createGame(config)
-  games.set(game.id, game) // enregistrer les parties
+  setGame(game)
 
-  const creator = game.players[0]
-
-  response.status(201).json({
-    gameId: game.id,
+  res.status(201).json({
     players: game.players.map((p) => ({ playerId: p.id, token: p.token })),
   })
 })

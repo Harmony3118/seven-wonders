@@ -1,6 +1,7 @@
 import express from 'express'
 import cors from 'cors'
-import router from './routes/games'
+import gameRouter from './routes/gameRoute'
+import playerRouter from './routes/playerRoute'
 
 const app = express()
 app.use(cors())
@@ -10,7 +11,8 @@ app.get('/health', (_req, res) => {
   res.json({ ok: true })
 })
 
-app.use('/games', router)
+app.use('/game', gameRouter)
+app.use('/game', playerRouter)
 
 const PORT = 3000
 app.listen(PORT, () => {

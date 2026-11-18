@@ -18,7 +18,7 @@ const links = computed(
     created.value?.players.map((p) => ({
       playerId: p.playerId,
       token: p.token,
-      url: `${window.location.origin}/game/${created.value!.gameId}/${p.playerId}/${p.token}`,
+      url: `${window.location.origin}/join/${p.token}`,
     })) ?? [],
 )
 
@@ -33,10 +33,6 @@ async function startGame() {
   } catch {
     // gestion d'erreur dans gameStore
   }
-}
-
-function goToGame() {
-  router.push({ name: 'game', params: { id: created.value!.gameId } })
 }
 
 async function copy(url: string) {
@@ -89,8 +85,8 @@ async function copy(url: string) {
       <div v-for="link in links" :key="link.playerId">
         <RouterLink
           :to="{
-            name: 'player-game',
-            params: { gameId: created.gameId, playerId: link.playerId, token: link.token },
+            name: 'join',
+            params: { token: link.token },
           }"
           target="_blank"
           rel="noopener"
