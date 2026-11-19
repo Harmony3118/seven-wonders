@@ -98,9 +98,7 @@ export function creerCartes(nb_joueurs: number): { 1: Carte[]; 2: Carte[]; 3: Ca
     3: [],
   }
 
-  // catalogue_cartes.flatMap((carte) => {
-  catalogue_cartes.forEach((carte) => {
-    // for(var carte of catalogue_cartes) {
+  catalogue_cartes.forEach((carte, idx) => {
     // Chaque carte a une valeur de 3 chiffres associés.
     // Chaque chiffre correspond au nombre de joueurs minimal pour inclure la carte dans la partie.
     // Par exemple, 360 signifie 1 fois si 3 joueurs ou +, 2 fois si 6 joueurs ou +
@@ -113,8 +111,6 @@ export function creerCartes(nb_joueurs: number): { 1: Carte[]; 2: Carte[]; 3: Ca
     const dizaine = carte.joueur_min % 100
     const unite = carte.joueur_min % 10
 
-    console.log(carte.nom)
-
     const occurence =
       carte.joueur_min >= (nb_joueurs + 1) * 100
         ? 0
@@ -124,12 +120,12 @@ export function creerCartes(nb_joueurs: number): { 1: Carte[]; 2: Carte[]; 3: Ca
             ? 2
             : 3
 
-    // return Array.from({ length: occurence }).map(() => {
     for (let i = 0; i < occurence; i++) {
       switch (carte.type) {
         case 'matierePremiere':
           age_deck[carte.age].push(
             new CarteMatierePremiere(
+              idx + 100 * i,
               carte.age,
               carte.nom,
               ressources[carte.ressource],
@@ -141,22 +137,40 @@ export function creerCartes(nb_joueurs: number): { 1: Carte[]; 2: Carte[]; 3: Ca
           break
         case 'produitManufacture':
           age_deck[carte.age].push(
-            new CarteProduitManufacture(carte.age, carte.nom, ressources[carte.ressource]),
+            new CarteProduitManufacture(
+              idx + 100 * i,
+              carte.age,
+              carte.nom,
+              ressources[carte.ressource],
+            ),
           )
           break
         case 'civil':
           age_deck[carte.age].push(
-            new CarteCivil(carte.age, carte.nom, carte.points, creerCout(carte.cout)),
+            new CarteCivil(
+              idx + 100 * i,
+              carte.age,
+              carte.nom,
+              carte.points,
+              creerCout(carte.cout),
+            ),
           )
           break
         case 'militaire':
           age_deck[carte.age].push(
-            new CarteMilitaire(carte.age, carte.nom, carte.boucliers, creerCout(carte.cout)),
+            new CarteMilitaire(
+              idx + 100 * i,
+              carte.age,
+              carte.nom,
+              carte.boucliers,
+              creerCout(carte.cout),
+            ),
           )
           break
         case 'scientifique':
           age_deck[carte.age].push(
             new CarteScientifique(
+              idx + 100 * i,
               carte.age,
               carte.nom,
               recherches[carte.symbole],
@@ -166,11 +180,19 @@ export function creerCartes(nb_joueurs: number): { 1: Carte[]; 2: Carte[]; 3: Ca
           break
         case 'commerciale':
           age_deck[carte.age].push(
-            new CarteCommerciale(carte.age, carte.nom, carte.gain, creerCout(carte.cout)),
+            new CarteCommerciale(
+              idx + 100 * i,
+              carte.age,
+              carte.nom,
+              carte.gain,
+              creerCout(carte.cout),
+            ),
           )
           break
         case 'guilde':
-          age_deck[3].push(new CarteGuilde(carte.nom, carte.gain, creerCout(carte.cout)))
+          age_deck[3].push(
+            new CarteGuilde(idx + 100 * i, carte.nom, carte.gain, creerCout(carte.cout)),
+          )
           break
       }
     }

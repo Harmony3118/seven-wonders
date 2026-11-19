@@ -62,6 +62,7 @@ export class Cout {
 }
 
 export abstract class Carte {
+  id: number
   age: number
   nom: string
   couleur: string
@@ -69,7 +70,8 @@ export abstract class Carte {
   //   heritage: Carte[]
   //   effet: any
 
-  constructor(age: number, nom: string, couleur: string, cout: Cout, herit: any[]) {
+  constructor(id: number, age: number, nom: string, couleur: string, cout: Cout, herit: any[]) {
+    this.id = id
     this.nom = nom
     this.cout = cout
     this.couleur = couleur
@@ -94,6 +96,7 @@ export class CarteMatierePremiere extends Carte {
   quantite2: number
 
   constructor(
+    id: number,
     age: number,
     nom: string,
     r1: Ressources,
@@ -120,7 +123,7 @@ export class CarteMatierePremiere extends Carte {
       throw Error("r2 n'est pas une matiere premiere")
     }
 
-    super(age, nom, '#9F582A', new Cout(), [])
+    super(id, age, nom, '#9F582A', new Cout(), [])
     this.gain1 = r1
     this.quantite1 = nb1
 
@@ -131,8 +134,8 @@ export class CarteMatierePremiere extends Carte {
 
 export class CarteProduitManufacture extends Carte {
   gain: Ressources
-  constructor(age: number, nom: string, r: Ressources) {
-    super(age, nom, '#A7A9AC', new Cout(), [])
+  constructor(id: number, age: number, nom: string, r: Ressources) {
+    super(id, age, nom, '#A7A9AC', new Cout(), [])
     if (r != Ressources.PAPYRUS && r != Ressources.TISSU && r != Ressources.VERRE) {
       throw Error("Ce n'est pas un produit manufacture")
     }
@@ -142,8 +145,8 @@ export class CarteProduitManufacture extends Carte {
 
 export class CarteCivil extends Carte {
   gain: number
-  constructor(age: number, nom: string, pts: number, cout: Cout) {
-    super(age, nom, '#0198D4', cout, [])
+  constructor(id: number, age: number, nom: string, pts: number, cout: Cout) {
+    super(id, age, nom, '#0198D4', cout, [])
     this.gain = pts
   }
 
@@ -154,16 +157,16 @@ export class CarteCivil extends Carte {
 
 export class CarteMilitaire extends Carte {
   bouclier: number
-  constructor(age: number, nom: string, bouclier: number, cout: Cout) {
-    super(age, nom, '#D9212C', cout, [])
+  constructor(id: number, age: number, nom: string, bouclier: number, cout: Cout) {
+    super(id, age, nom, '#D9212C', cout, [])
     this.bouclier = bouclier
   }
 }
 
 export class CarteScientifique extends Carte {
   symbole: Recherche
-  constructor(age: number, nom: string, symbole: Recherche, cout: Cout) {
-    super(age, nom, '#52A652', cout, [])
+  constructor(id: number, age: number, nom: string, symbole: Recherche, cout: Cout) {
+    super(id, age, nom, '#52A652', cout, [])
     this.symbole = symbole
   }
 }
@@ -172,8 +175,8 @@ export class CarteCommerciale extends Carte {
   // le gain est à redéfinir plus tard, l'action est différente pour chaque carte
   // prendre une fonction en argument ?
   gain: string
-  constructor(age: number, nom: string, gain: string, cout: Cout) {
-    super(age, nom, '#FCAF17', cout, [])
+  constructor(id: number, age: number, nom: string, gain: string, cout: Cout) {
+    super(id, age, nom, '#FCAF17', cout, [])
     this.gain = gain
   }
 }
@@ -182,8 +185,8 @@ export class CarteGuilde extends Carte {
   // le gain est à redéfinir plus tard, l'action est différente pour chaque carte
   // prendre une fonction en argument ?
   gain: string
-  constructor(nom: string, gain: string, cout: Cout) {
-    super(3, 'Guilde des ' + nom, '#7168AF', cout, [])
+  constructor(id: number, nom: string, gain: string, cout: Cout) {
+    super(id, 3, 'Guilde des ' + nom, '#7168AF', cout, [])
     this.gain = gain
   }
 }

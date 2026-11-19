@@ -11,5 +11,8 @@ export function createGame(config: GameConfiguration): GameSession {
       token: crypto.randomUUID(),
     })),
     deck_cartes: creerCartes(config.playerCount),
+    age: 1,
+    turn: 1,
+    actions: new Map(),
   }
 }

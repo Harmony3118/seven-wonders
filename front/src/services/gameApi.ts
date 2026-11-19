@@ -23,7 +23,7 @@ export function createGame(config: GameConfiguration) {
 }
 
 export function fetchView(token: string) {
-  return request<PlayerView>('/game/playerId', {
+  return request<PlayerView>('/game/playerData', {
     method: 'GET',
     headers: { Authorization: `Bearer ${token}` },
   })

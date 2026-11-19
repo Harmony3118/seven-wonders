@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { Carte } from '../../../shared/types'
+import type { Card } from '@/types';
 
-defineProps<{ carte: Carte }>()
+defineProps<{ card: Card }>()
 </script>
 
 <template>
-  <div class="carte" :style="{ backgroundColor: carte.couleur }">
-    {{ carte.nom }}
+  <div class="carte" :style="{ backgroundColor: card.color }">
+    {{ card.name }}
   </div>
 </template>
 

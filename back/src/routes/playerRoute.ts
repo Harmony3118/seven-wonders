@@ -1,10 +1,11 @@
 import { Router } from 'express'
 import { getGame } from '../store'
+import { getHandGame } from '../game/getHandGame'
 // import { getPlayerId } from '../game/playerInfo'
 
 const router = Router()
 
-router.get('/playerId', (req, res) => {
+router.get('/playerData', (req, res) => {
   const game = getGame()
   if (!game) {
     res.status(404).json({ error: 'Partie introuvable' })
@@ -18,7 +19,9 @@ router.get('/playerId', (req, res) => {
     return
   }
 
-  res.json({ playerId: player.id })
+  const handGame = getHandGame(player.id)
+
+  res.json({ playerId: player.id, selectedCards: [], handGame: handGame })
 })
 
 export default router

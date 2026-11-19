@@ -9,9 +9,17 @@ export type CreateGameResponse = {
 
 export type Identity = { token: string }
 
+export type Card = {
+  id: number
+  name: string
+  color: string
+}
+
 export type PlayerView = {
   // gameId: string
   playerId: number
   // playerCount: number
   // extensions: string[]
+  selectedCards: Card[]
+  handGame: Card[]
 }
