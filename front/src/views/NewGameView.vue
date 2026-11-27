@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import Slider from 'primevue/slider'
 import { useGameStore } from '@/stores/game'
-import type { CreateGameResponse, GameConfiguration } from '@/types'
+import type { CreateGameResponse } from '@/types'
 
 const router = useRouter()
 const gameStore = useGameStore()

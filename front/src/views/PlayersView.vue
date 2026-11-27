@@ -10,6 +10,11 @@ const isKnownGame = true
 onMounted(async () => {
   await store.loadView()
 })
+
+async function test(id: number) {
+  console.log(id)
+  await store.sendAction(id)
+}
 </script>
 
 <template>
@@ -20,11 +25,13 @@ onMounted(async () => {
     <p>À toi de jouer.</p>
 
     <h2>Carte de l'age ??</h2>
-    <div
-      v-for="card in store.view?.handGame"
-      :style="{ display: 'grid', flexDirection: 'row', gap: '0.5em' }"
-    >
-      <CarteView :card="card" />
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5em">
+      <CarteView
+        v-for="card in store.view?.handGame"
+        :key="card.id"
+        :card="card"
+        @click="test(card.id)"
+      />
       <!-- <div v-for="carte in gameSession.deck_cartes[1]" :key="carte.nom">
       <CarteView :carte="carte" /> -->
     </div>

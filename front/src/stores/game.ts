@@ -20,7 +20,7 @@ export const useGameStore = defineStore('game', () => {
     error.value = null
 
     try {
-      const created = await gameApi.createGame(config)
+      const created = await gameApi.createGameRequest(config)
       const me = created.players[0]
       setIdentity({ token: me.token })
       return created
@@ -38,12 +38,28 @@ export const useGameStore = defineStore('game', () => {
     if (!identity.value) return
     error.value = null
     try {
-      console.log(identity.value)
       view.value = await gameApi.fetchView(identity.value.token)
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Erreur inconnue'
     }
   }
 
-  return { identity, loading, error, view, createGame, setIdentity, loadView }
+  async function sendAction(id: number) {
+    if (!identity.value) return
+    error.value = null
+    try {
+      const action = { choice: id }
+      const saveActionResult = await gameApi.saveActionRequest(identity.value.token, action)
+      // if (saveActionResult.turnResolved) {
+      //   arrayJspQui.forEach(p => {await gameApi.fetchView(p.token)
+          
+      //   });
+      // }
+      view.value = await gameApi.fetchView(identity.value.token)
+    } catch (e) {
+      error.value = e instanceof Error ? e.message : 'Erreur inconnue'
+    }
+  }
+
+  return { identity, loading, error, view, createGame, setIdentity, loadView, sendAction }
 })

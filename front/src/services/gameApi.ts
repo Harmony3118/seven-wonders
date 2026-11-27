@@ -1,5 +1,15 @@
 import type { CreateGameResponse, GameConfiguration, PlayerView } from '@/types'
 
+type TurnResult = {
+  turnResolved: boolean
+  ageEnded: boolean
+  gameEnded: boolean
+}
+
+export type Action = {
+  choice: number
+}
+
 const BASE = import.meta.env.VITE_API_URL
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -15,7 +25,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json()
 }
 
-export function createGame(config: GameConfiguration) {
+export function createGameRequest(config: GameConfiguration) {
   return request<CreateGameResponse>('/game', {
     method: 'POST',
     body: JSON.stringify(config),
@@ -26,5 +36,13 @@ export function fetchView(token: string) {
   return request<PlayerView>('/game/playerData', {
     method: 'GET',
     headers: { Authorization: `Bearer ${token}` },
+  })
+}
+
+export function saveActionRequest(token: string, action: Action) {
+  return request<TurnResult>('/game/action', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify(action),
   })
 }
