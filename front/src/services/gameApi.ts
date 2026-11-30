@@ -1,19 +1,10 @@
-import type { CreateGameResponse, GameConfiguration, PlayerView } from '@/types'
-
-type TurnResult = {
-  turnResolved: boolean
-  ageEnded: boolean
-  gameEnded: boolean
-}
-
-export type Action = {
-  choice: number
-}
+import type { PlayerView, GameConfiguration, Action, TurnResult } from './../../../shared/typesGame'
+import type { CreateGameResponse } from '@/types'
 
 const BASE = import.meta.env.VITE_API_URL
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, {
+  const res: Response = await fetch(`${BASE}${path}`, {
     ...init,
     headers: { 'Content-Type': 'application/json', ...init?.headers },
   })

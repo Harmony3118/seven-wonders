@@ -1,19 +1,19 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, ref, type ComputedRef, type Ref } from 'vue'
+// import { useRouter } from 'vue-router'
 import Slider from 'primevue/slider'
 import { useGameStore } from '@/stores/game'
 import type { CreateGameResponse } from '@/types'
 
-const router = useRouter()
+// const router = useRouter()
 const gameStore = useGameStore()
 
-const nbJoueurs = ref(3)
-const selectedExtention = ref(['Base'])
+const nbJoueurs: Ref<number> = ref(3)
+const selectedExtention: Ref<string[]> = ref(['Base'])
 
 const created = ref<CreateGameResponse | null>(null)
 
-const links = computed(
+const links: ComputedRef<{ playerId: number; token: string; url: string }[]> = computed(
   () =>
     created.value?.players.map((p) => ({
       playerId: p.playerId,
@@ -22,7 +22,7 @@ const links = computed(
     })) ?? [],
 )
 
-async function startGame() {
+async function startGame(): Promise<void> {
   try {
     created.value = await gameStore.createGame({
       playerCount: nbJoueurs.value,
@@ -35,7 +35,7 @@ async function startGame() {
   }
 }
 
-async function copy(url: string) {
+async function copy(url: string): Promise<void> {
   await navigator.clipboard.writeText(url)
 }
 </script>

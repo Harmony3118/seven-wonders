@@ -190,3 +190,9 @@ export class CarteGuilde extends Carte {
     this.gain = gain
   }
 }
+
+export type FrontCard = {
+  id: number
+  name: string
+  color: string
+}

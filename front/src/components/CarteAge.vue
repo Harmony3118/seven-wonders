@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Card } from '@/types';
+import type { FrontCard } from '../../../shared/typesCard';
 
-defineProps<{ card: Card }>()
+defineProps<{ card: FrontCard }>()
 </script>
 
 <template>

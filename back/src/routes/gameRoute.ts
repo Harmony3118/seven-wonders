@@ -1,7 +1,8 @@
 import { Router } from 'express'
-import { GameConfiguration } from '../game/types'
+import type { GameConfiguration } from '../../../shared/typesGame'
+import type { GameSession } from '../game/types'
 import { createGame } from '../game/createGame'
-import { setGame, getGame } from '../store'
+import { setGame } from '../store'
 
 const router = Router()
 
@@ -31,13 +32,13 @@ function parseConfiguration(body: unknown): GameConfiguration | null {
 
 // POST /game
 router.post('/', (req, res) => {
-  const config = parseConfiguration(req.body)
+  const config: GameConfiguration | null = parseConfiguration(req.body)
   if (!config) {
     res.status(400).json({ error: 'Configuration invalide' })
     return
   }
 
-  const game = createGame(config)
+  const game: GameSession = createGame(config)
   setGame(game)
 
   res.status(201).json({

@@ -1,5 +1,6 @@
+import type { GameConfiguration } from '../../../shared/typesGame'
+import type { GameSession } from './types'
 import { creerCartes } from './cartes'
-import { GameConfiguration, GameSession } from './types'
 
 export function createGame(config: GameConfiguration): GameSession {
   return {

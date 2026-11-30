@@ -1,9 +1,5 @@
-import { Age, Carte } from '../../../shared/types'
-
-export type GameConfiguration = {
-  playerCount: number
-  extensions: string[]
-}
+import type { Age, Carte } from '../../../shared/typesCard'
+import type { Action, GameConfiguration } from '../../../shared/typesGame'
 
 export type Player = {
   id: number
@@ -14,10 +10,6 @@ export type Player = {
   //   laurier: number
   //   argile: number
   // }
-}
-
-export type Action = {
-  choice: number
 }
 
 export type GameSession = GameConfiguration & {

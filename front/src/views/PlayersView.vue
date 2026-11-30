@@ -5,7 +5,7 @@ import CarteView from '../components/CarteAge.vue'
 import { useGameStore } from '@/stores/game.ts'
 
 const store = useGameStore()
-const isKnownGame = true
+const isKnownGame: boolean = true
 
 onMounted(async () => {
   await store.loadView()

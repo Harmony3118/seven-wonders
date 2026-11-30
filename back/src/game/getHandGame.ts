@@ -1,16 +1,16 @@
-import { Carte } from '../../../shared/types'
+import type { FrontCard } from '../../../shared/typesCard'
 import { getGame } from '../store'
-import { GameSession } from './types'
+import type { GameSession } from './types'
 
-export function getHandGame(playerId: number): { id: number; name: string; color: string }[] {
-  const gameStore = getGame()
+export function getHandGame(playerId: number): FrontCard[] {
+  const gameStore: GameSession | null = getGame()
   if (!gameStore) {
     return []
   }
 
-  const i_depart = ((playerId + gameStore.turn) % gameStore.playerCount) * gameStore.turn
+  const i_depart: number = ((playerId + gameStore.turn) % gameStore.playerCount) * gameStore.turn
 
-  const handGame = gameStore.deck_cartes[gameStore.age]
+  const handGame: FrontCard[] = gameStore.deck_cartes[gameStore.age]
     .slice(i_depart, i_depart + gameStore.turn)
     .map((carte) => ({
       id: carte.id,

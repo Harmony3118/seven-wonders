@@ -1,27 +1,29 @@
 import { Router } from 'express'
-import { Action } from '../game/types'
+import { GameSession, Player } from '../game/types'
 import { getGame } from '../store'
 import { getHandGame } from '../game/getHandGame'
 import { saveAction } from '../game/saveAction'
+import { FrontCard } from '../../../shared/typesCard'
+import { Action, TurnResult } from '../../../shared/typesGame'
 // import { getPlayerId } from '../game/playerInfo'
 
 const router = Router()
 
 router.get('/playerData', (req, res) => {
-  const game = getGame()
+  const game: GameSession | null = getGame()
   if (!game) {
     res.status(404).json({ error: 'Partie introuvable' })
     return
   }
 
-  const token = req.headers.authorization?.replace('Bearer ', '')
-  const player = game.players.find((p) => p.token === token)
+  const token: string | undefined = req.headers.authorization?.replace('Bearer ', '')
+  const player: Player | undefined = game.players.find((p) => p.token === token)
   if (!player) {
     res.status(401).json({ error: 'Token invalide' })
     return
   }
 
-  const handGame = getHandGame(player.id)
+  const handGame: FrontCard[] = getHandGame(player.id)
 
   res.json({ playerId: player.id, selectedCards: [], handGame: handGame })
 })
@@ -37,20 +39,20 @@ function parseSelection(body: unknown): Action | null {
 
 // POST /game/action
 router.post('/action', (req, res) => {
-  const action = parseSelection(req.body)
+  const action: Action | null = parseSelection(req.body)
   if (!action) {
     res.status(400).json({ error: 'Choix non conforme' })
     return
   }
 
-  const token = req.headers.authorization?.replace('Bearer ', '')
+  const token: string | undefined = req.headers.authorization?.replace('Bearer ', '')
   if (!token) {
     // todo vérifier code erreur
     res.status(409).json({ error: 'Token inexistant' })
   }
 
   console.log('ok on est dans la requete')
-  const resultAction = saveAction(token as string, action as Action)
+  const resultAction: TurnResult = saveAction(token as string, action as Action)
 
   res.status(201).json(resultAction)
 })

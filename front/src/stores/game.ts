@@ -1,8 +1,9 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
+import type { PlayerView, GameConfiguration } from './../../../shared/typesGame'
+import type { CreateGameResponse, Identity } from '@/types'
 import * as gameApi from '@/services/gameApi'
 import { loadIdentity, saveIdentity } from '@/services/identityStorage'
-import type { CreateGameResponse, GameConfiguration, Identity, PlayerView } from '@/types'
 
 export const useGameStore = defineStore('game', () => {
   // Etat
@@ -10,7 +11,7 @@ export const useGameStore = defineStore('game', () => {
   const loading = ref(false)
   const error = ref<string | null>(null)
 
-  function setIdentity(value: Identity) {
+  function setIdentity(value: Identity): void {
     identity.value = value
     saveIdentity(value)
   }
@@ -34,7 +35,7 @@ export const useGameStore = defineStore('game', () => {
 
   const view = ref<PlayerView | null>(null)
 
-  async function loadView() {
+  async function loadView(): Promise<void> {
     if (!identity.value) return
     error.value = null
     try {
@@ -44,7 +45,7 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  async function sendAction(id: number) {
+  async function sendAction(id: number): Promise<void> {
     if (!identity.value) return
     error.value = null
     try {
@@ -52,7 +53,7 @@ export const useGameStore = defineStore('game', () => {
       const saveActionResult = await gameApi.saveActionRequest(identity.value.token, action)
       // if (saveActionResult.turnResolved) {
       //   arrayJspQui.forEach(p => {await gameApi.fetchView(p.token)
-          
+
       //   });
       // }
       view.value = await gameApi.fetchView(identity.value.token)
