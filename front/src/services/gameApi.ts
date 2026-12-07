@@ -1,4 +1,4 @@
-import type { PlayerView, GameConfiguration, Action, TurnResult } from './../../../shared/typesGame'
+import type { GameConfiguration, Action, TurnResult } from './../../../shared/typesGame'
 import type { CreateGameResponse } from '@/types'
 
 const BASE = import.meta.env.VITE_API_URL
@@ -20,13 +20,6 @@ export function createGameRequest(config: GameConfiguration) {
   return request<CreateGameResponse>('/game', {
     method: 'POST',
     body: JSON.stringify(config),
-  })
-}
-
-export function fetchView(token: string) {
-  return request<PlayerView>('/game/playerData', {
-    method: 'GET',
-    headers: { Authorization: `Bearer ${token}` },
   })
 }
 

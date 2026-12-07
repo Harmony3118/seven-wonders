@@ -15,7 +15,6 @@ export function createGame(config: GameConfiguration): GameSession {
     deck_cartes: creerCartes(config.playerCount),
     age: 1,
     turn: 6 + [...config.extensions].length,
-    waitingOn: config.playerCount,
     actions: new Map(),
   }
 }

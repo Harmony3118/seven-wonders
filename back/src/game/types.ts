@@ -18,7 +18,6 @@ export type GameSession = GameConfiguration & {
   deck_cartes: { 1: Carte[]; 2: Carte[]; 3: Carte[] }
   age: Age
   turn: number
-  waitingOn: number
   actions: Map<number, Action>
 }
 

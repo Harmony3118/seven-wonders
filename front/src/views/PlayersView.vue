@@ -1,15 +1,13 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, onUnmounted } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import CarteView from '../components/CarteAge.vue'
 import { useGameStore } from '@/stores/game.ts'
 
 const store = useGameStore()
-const isKnownGame: boolean = true
 
-onMounted(async () => {
-  await store.loadView()
-})
+onMounted(() => store.connect())
+onUnmounted(() => store.disconnect())
 
 async function test(id: number) {
   console.log(id)
@@ -18,9 +16,10 @@ async function test(id: number) {
 </script>
 
 <template>
-  <div v-if="isKnownGame">
+  <p v-if="!store.connected">Connexion au serveur...</p>
+  <div v-if="store.view">
     <!-- <p>Partie {{ gameSession.id }}</p> -->
-    <h1>Joueur {{ store.view ? store.view.playerId : '-1' }}</h1>
+    <h1>Joueur {{ store.view.playerId }}</h1>
     <!-- <h1>Joueur {{ store }}</h1> -->
     <p>À toi de jouer.</p>
 

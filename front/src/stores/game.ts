@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import type { PlayerView, GameConfiguration } from './../../../shared/typesGame'
 import type { CreateGameResponse, Identity } from '@/types'
 import * as gameApi from '@/services/gameApi'
+import * as gameEvents from '@/services/gameEvents'
 import { loadIdentity, saveIdentity } from '@/services/identityStorage'
 
 export const useGameStore = defineStore('game', () => {
@@ -10,6 +11,9 @@ export const useGameStore = defineStore('game', () => {
   const identity = ref<Identity | null>(loadIdentity())
   const loading = ref(false)
   const error = ref<string | null>(null)
+  const view = ref<PlayerView | null>(null)
+  const connected = ref(false)
+  let stopListening: (() => void) | null = null
 
   function setIdentity(value: Identity): void {
     identity.value = value
@@ -33,34 +37,43 @@ export const useGameStore = defineStore('game', () => {
     }
   }
 
-  const view = ref<PlayerView | null>(null)
-
-  async function loadView(): Promise<void> {
-    if (!identity.value) return
-    error.value = null
-    try {
-      view.value = await gameApi.fetchView(identity.value.token)
-    } catch (e) {
-      error.value = e instanceof Error ? e.message : 'Erreur inconnue'
-    }
-  }
-
   async function sendAction(id: number): Promise<void> {
     if (!identity.value) return
     error.value = null
     try {
       const action = { choice: id }
       const saveActionResult = await gameApi.saveActionRequest(identity.value.token, action)
-      // if (saveActionResult.turnResolved) {
-      //   arrayJspQui.forEach(p => {await gameApi.fetchView(p.token)
-
-      //   });
-      // }
-      view.value = await gameApi.fetchView(identity.value.token)
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Erreur inconnue'
     }
   }
 
-  return { identity, loading, error, view, createGame, setIdentity, loadView, sendAction }
+  function connect() {
+    if (!identity.value) return
+    stopListening?.()
+    stopListening = gameEvents.subscribeToGame(identity.value.token, {
+      onView: (v) => (view.value = v),
+      onOpen: () => (connected.value = true),
+      onError: () => (connected.value = false),
+    })
+  }
+
+  function disconnect() {
+    stopListening?.()
+    stopListening = null
+    connected.value = false
+  }
+
+  return {
+    identity,
+    loading,
+    error,
+    view,
+    connected,
+    createGame,
+    setIdentity,
+    sendAction,
+    connect,
+    disconnect,
+  }
 })

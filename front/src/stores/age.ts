@@ -1,5 +1,5 @@
 import { reactive } from 'vue'
-import { Carte } from '../../../shared/types'
+import type { Carte } from '../../../shared/typesCard'
 import { compile } from '@vue/compiler-dom'
 
 type ConfigurationAge = {

@@ -1,38 +1,22 @@
 import { Carte } from '../../../shared/typesCard'
 import type { Action, TurnResult } from '../../../shared/typesGame'
 import type { GameSession, Player } from './types'
-import { getGame } from '../store'
 
-export function saveAction(token: string, action: Action): TurnResult {
-  const game: GameSession | null = getGame()
-  if (!game) throw new Error('Pas de jeu en cours')
-
-  const player: Player | undefined = game.players.find((p) => p.token === token)
-  if (!player) throw new Error('Joueur inconnue')
-
-  if (!game.actions.get(player.id)) {
-    game.waitingOn -= 1
-  }
+export function playAction(game: GameSession, player: Player, action: Action): TurnResult {
   game.actions.set(player.id, action)
 
-  console.log('game.waitingOn', game.waitingOn)
-  if (game.waitingOn > 0) {
+  if (game.actions.size !== game.playerCount) {
     return { turnResolved: false, ageEnded: false, gameEnded: false }
   }
 
-  console.log(game.actions)
-
   // Résolution de tour
-  const result = resolveTurn()
-  console.log(game.actions)
+  const result = resolveTurn(game)
 
   return { ...result }
 }
 
-function resolveTurn(): TurnResult {
+function resolveTurn(game: GameSession): TurnResult {
   console.log('Resolution tour')
-  const game: GameSession | null = getGame()
-  if (!game) throw new Error('Pas de jeu en cours')
 
   for (const player of game.players) {
     const action: Action | undefined = game.actions.get(player.id)
