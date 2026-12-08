@@ -486,7 +486,7 @@
     "age": 3,
     "nom": "Observatoire",
     "type": "scientifique",
-    "joueur_min": 37,
+    "joueur_min": 370,
     "symbole": "roue",
     "cout": ["Laboratoire", ["minerai", 2], ["tissu", 1], ["verre", 1]]
   },

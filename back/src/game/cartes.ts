@@ -91,6 +91,7 @@ function melangerPaquet(paquet: Carte[]) {
 export function creerCartes(nb_joueurs: number): { 1: Carte[]; 2: Carte[]; 3: Carte[] } {
   // Data JSON
   const catalogue_cartes = cartesJson as DefinitionCarte[]
+  const catalogue_cartes_guildes = [] as CarteGuilde[]
 
   const age_deck: { 1: Carte[]; 2: Carte[]; 3: Carte[] } = {
     1: [],
@@ -100,13 +101,13 @@ export function creerCartes(nb_joueurs: number): { 1: Carte[]; 2: Carte[]; 3: Ca
 
   catalogue_cartes.forEach((carte, idx) => {
     // Chaque carte a une valeur de 3 chiffres associés.
-    // Chaque chiffre correspond au nombre de joueurs minimal pour inclure la carte dans la partie.
+    // Chaque chiffre correspond au nombre de joueurs minimals pour inclure la carte dans la partie.
     // Par exemple, 360 signifie 1 fois si 3 joueurs ou +, 2 fois si 6 joueurs ou +
     // Si le chiffre des unités est 5, ceux des dizaines et des centaines est plus petit donc il y a 3 fois cette carte s'il y a 5 joueurs ou plus.
     // Si on note j le nombre de joueurs et abc les 3 chiffres (a<b<c), on a les occurences suivantes :
     //  si c < j alors occ = 3
     //  sinon si b < j <=> b*10 < j*10 <=> b*10+c < j*10+c < j*10+10 = (j+1)*10 alors occ = 2
-    //  sinon si a < j <=> a*100 < j*100 <=> b*100+bc < j*100+bc < (j+1)*100 alors occ = 1
+    //  sinon si a < j <=> a*100 < j*100 <=> a*100+bc < j*100+bc < (j+1)*100 alors occ = 1
     // Pour optimiser le calcul (minimiser le nb de comparaison en moyenne), les tests sont effectués par la négation
     const dizaine = carte.joueur_min % 100
     const unite = carte.joueur_min % 10
@@ -190,13 +191,19 @@ export function creerCartes(nb_joueurs: number): { 1: Carte[]; 2: Carte[]; 3: Ca
           )
           break
         case 'guilde':
-          age_deck[3].push(
+          catalogue_cartes_guildes.push(
             new CarteGuilde(idx + 100 * i, carte.nom, carte.gain, creerCout(carte.cout)),
           )
           break
       }
     }
   })
+
+  for (let nb_cartes_guilde = 0; nb_cartes_guilde < nb_joueurs + 2; nb_cartes_guilde++) {
+    const idx = Math.floor(Math.random() * catalogue_cartes_guildes.length)
+    age_deck[3].push(catalogue_cartes_guildes[idx])
+    catalogue_cartes_guildes.splice(idx, 1)
+  }
 
   for (let i = 1; i <= 3; i++) {
     melangerPaquet(age_deck[i as Age])
