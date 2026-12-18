@@ -23,18 +23,28 @@ Ensuite le jeu consiste à sélectionner une carte parmi un paquet, en affichant
     - [x] Apport(s)
   - [x] Sans-doute définir une sous-class pour chaque type de carte => apports spécifique
   - [x] Liste de toutes les cartes
-  - [ ] Paquet de cartes (class pour un paquet ?)
+  - [x] Paquet de cartes (class pour un paquet ?)
     - [x] Définir les cartes du jeu en fonction du nombre de joueurs
-    - [ ] Créer les n paquets
-    - [ ] Retirer une carte lorsque sélectionnée
-    - [ ] Paquet vide lorsque n == 1
+    - [x] Créer les n paquets
+    - [x] Retirer une carte lorsque sélectionnée
+    - [x] Paquet vide lorsque n == 1
   - [ ] Sous-class pour diff paquet distribution et cartes sélectionnés
     - [ ] Pour carte sélectionnée, on peut pas voir 2 fois la même carte
-- [ ] Page de jeu
-  - [ ] Afficher les cartes du paquet
-  - [ ] Afficher le nom de la carte sélectionnée
+- [x] Page de jeu
+  - [x] Afficher les cartes du paquet
+  - [x] Afficher le nom de la carte sélectionnée
   - [x] Afficher le nom/numéro du joueur en cours
-  - [ ] Afficher les cartes déjà sélectionnées ?
+  - [x] Afficher les cartes déjà sélectionnées ?
+- [ ] Automatisation
+  - [ ] Calculer score de chaque catégorie
+  - [ ] Contabiliser les ressources
+    - [ ] Ressources uniques
+    - [ ] Ressouces doubles
+    - [ ] Ressources au choix
+  - [ ] Appliquer les actions des cartes individuels
+    - [ ] Civilisation
+    - [ ] Militaire
+    - [ ] Scientifique
 
 ## Plus tard
 
