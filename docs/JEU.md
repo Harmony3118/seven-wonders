@@ -34,25 +34,27 @@ Ensuite le jeu consiste à sélectionner une carte parmi un paquet, en affichant
   - [x] Afficher les cartes du paquet
   - [x] Afficher le nom de la carte sélectionnée
   - [x] Afficher le nom/numéro du joueur en cours
-  - [x] Afficher les cartes déjà sélectionnées ?
-- [ ] Automatisation
-  - [ ] Calculer score de chaque catégorie
-  - [ ] Contabiliser les ressources
-    - [ ] Ressources uniques
-    - [ ] Ressouces doubles
-    - [ ] Ressources au choix
-  - [ ] Appliquer les actions des cartes individuels
-    - [ ] Civilisation
-    - [ ] Militaire
-    - [ ] Scientifique
+  - [ ] Afficher les cartes déjà sélectionnées ?
+  - [ ] Mise en page générale, agensement
 
-## Plus tard
+## V1 - Action des cartes
 
-Pièce
+- [ ] Calculer score de chaque catégorie
+- [ ] Contabiliser les ressources
+  - [ ] Ressources uniques
+  - [ ] Ressouces doubles
+  - [ ] Ressources au choix
+- [ ] Appliquer les actions des cartes individuels
+  - [ ] Civilisation
+  - [ ] Militaire
+  - [ ] Scientifique
+  - [ ] Commercial
+- [ ] Afficher l'état de la partie d'un joueur
+  - [ ] Ressources
+  - [ ] Boucliers
+  - [ ] Pts totaux actuels ?
 
-Comprendre `game.ts`, à quoi ça sert, comment ça fonctionne ?
-
-## V1 - Développer sa merveille
+## V2 - Développer sa merveille
 
 ### Etapes
 
@@ -66,7 +68,7 @@ Comprendre `game.ts`, à quoi ça sert, comment ça fonctionne ?
 
 - [ ] Appliquer les effets des cartes commerces sur la merveille
 
-## V2 - Les échanges
+## V3 - Les échanges
 
 ### Etapes
 

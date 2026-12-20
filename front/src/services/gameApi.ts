@@ -24,7 +24,7 @@ export function createGameRequest(config: GameConfiguration) {
 }
 
 export function saveActionRequest(token: string, action: Action) {
-  return request<TurnResult>('/game/action', {
+  return request<TurnResult>('/game/play', {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}` },
     body: JSON.stringify(action),

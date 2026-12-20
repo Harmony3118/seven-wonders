@@ -7,7 +7,7 @@ import { broadcast } from '../sse'
 import { viewFor } from '../game/views'
 
 /**
- * POST /game/action
+ * POST /game/play
  */
 
 const router = Router()
@@ -21,8 +21,8 @@ function parseSelection(body: unknown): Action | null {
   return { choice }
 }
 
-// POST /game/action
-router.post('/action', (req, res) => {
+// POST /game/play
+router.post('/play', (req, res) => {
   const game: GameSession | null = getGame()
   if (!game) {
     res.status(404).json({ error: 'Partie introuvable' })
