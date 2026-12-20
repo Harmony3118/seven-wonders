@@ -1,5 +1,5 @@
 import cartesJson from './cartes.json'
-import { Age, Ressources, Cout, Recherche, Carte } from '../../../shared/typesCard'
+import { Age, Ressources, Cout, Recherche, Carte } from './types'
 import {
   CarteMatierePremiere,
   CarteProduitManufacture,
@@ -8,7 +8,7 @@ import {
   CarteScientifique,
   CarteCommerciale,
   CarteGuilde,
-} from '../../../shared/typesCard'
+} from './types'
 
 // Typage data JSON
 type NomRessource =

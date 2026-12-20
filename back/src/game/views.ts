@@ -1,5 +1,4 @@
-import { FrontCard } from '../../../shared/typesCard'
-import { PlayerView } from '../../../shared/typesGame'
+import { FrontCard, PlayerView } from '../../../shared/typesGame'
 import { getHandGame } from './getHandGame'
 import type { GameSession } from './types'
 

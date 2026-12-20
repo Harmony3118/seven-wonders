@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { FrontCard } from '../../../shared/typesCard';
+import type { FrontCard } from '../../../shared/typesGame'
 
 defineProps<{ card: FrontCard }>()
 </script>

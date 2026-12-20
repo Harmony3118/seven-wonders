@@ -1,4 +1,4 @@
-import { Carte } from '../../../shared/typesCard'
+import { Carte } from './types'
 import type { Action, TurnResult } from '../../../shared/typesGame'
 import type { GameSession, Player } from './types'
 

@@ -1,4 +1,4 @@
-import type { FrontCard } from '../../../shared/typesCard'
+import type { FrontCard } from '../../../shared/typesGame'
 import type { GameSession } from './types'
 
 export function getHandGame(gameStore: GameSession, playerId: number): FrontCard[] {

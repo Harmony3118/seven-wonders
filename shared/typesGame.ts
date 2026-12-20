@@ -1,4 +1,8 @@
-import type { FrontCard } from './typesCard'
+export type FrontCard = {
+  id: number
+  name: string
+  color: string
+}
 
 export type GameConfiguration = {
   playerCount: number
