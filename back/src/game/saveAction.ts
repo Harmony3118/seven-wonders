@@ -6,7 +6,12 @@ export function playAction(game: GameSession, player: Player, action: Action): T
   game.actions.set(player.id, action)
 
   if (game.actions.size !== game.playerCount) {
-    return { turnResolved: false, ageEnded: false, gameEnded: false }
+    return {
+      turnResolved: false,
+      waitingFor: game.playerCount - game.actions.size,
+      ageEnded: false,
+      gameEnded: false,
+    }
   }
 
   // Résolution de tour
@@ -45,7 +50,7 @@ function resolveTurn(game: GameSession): TurnResult {
       gameEnded = true
     }
   }
-  return { turnResolved: true, ageEnded, gameEnded }
+  return { turnResolved: true, waitingFor: 0, ageEnded, gameEnded }
 }
 
 function resolveAge(): void {

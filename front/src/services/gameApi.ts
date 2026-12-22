@@ -1,4 +1,4 @@
-import type { GameConfiguration, Action, TurnResult } from './../../../shared/typesGame'
+import type { GameConfiguration, Action, PlayerView } from './../../../shared/typesGame'
 import type { CreateGameResponse } from '@/types'
 
 const BASE = import.meta.env.VITE_API_URL
@@ -24,7 +24,7 @@ export function createGameRequest(config: GameConfiguration) {
 }
 
 export function saveActionRequest(token: string, action: Action) {
-  return request<TurnResult>('/game/play', {
+  return request<PlayerView | { waitingFor: number }>('/game/play', {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}` },
     body: JSON.stringify(action),

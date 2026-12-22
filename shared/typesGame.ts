@@ -10,16 +10,16 @@ export type GameConfiguration = {
 }
 
 export type PlayerView = {
-  // gameId: string
   playerId: number
-  // playerCount: number
-  // extensions: string[]
   selectedCards: FrontCard[]
   handGame: FrontCard[]
+  age: number
+  waitingFor: number
 }
 
 export type TurnResult = {
   turnResolved: boolean
+  waitingFor: number
   ageEnded: boolean
   gameEnded: boolean
 }

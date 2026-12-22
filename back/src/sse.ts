@@ -22,3 +22,9 @@ export function broadcast(game: GameSession) {
     send(res, 'view', viewFor(game, playerId))
   }
 }
+
+export function broadcastEvent(event: string, data: unknown) {
+  for (const [playerId, res] of clients) {
+    send(res, event, data)
+  }
+}

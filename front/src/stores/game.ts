@@ -5,6 +5,7 @@ import type { CreateGameResponse, Identity } from '@/types'
 import * as gameApi from '@/services/gameApi'
 import * as gameEvents from '@/services/gameEvents'
 import { loadIdentity, saveIdentity } from '@/services/identityStorage'
+import PlayersView from '@/views/PlayersView.vue'
 
 export const useGameStore = defineStore('game', () => {
   // Etat
@@ -53,6 +54,9 @@ export const useGameStore = defineStore('game', () => {
     stopListening?.()
     stopListening = gameEvents.subscribeToGame(identity.value.token, {
       onView: (v) => (view.value = v),
+      onWaiting: (w) => {
+        if (view.value) view.value.waitingFor = w.waitingFor
+      },
       onOpen: () => (connected.value = true),
       onError: () => (connected.value = false),
     })

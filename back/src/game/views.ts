@@ -14,5 +14,5 @@ export function viewFor(game: GameSession, playerId: number): PlayerView {
     color: carte.couleur,
   }))
 
-  return { playerId: playerId, selectedCards, handGame }
+  return { playerId: playerId, age: game.age, selectedCards, handGame, waitingFor: 0 }
 }

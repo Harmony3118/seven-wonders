@@ -3,12 +3,8 @@ import { GameSession, Player } from '../game/types'
 import { getGame } from '../store'
 import { playAction } from '../game/saveAction'
 import { Action, TurnResult } from '../../../shared/typesGame'
-import { broadcast } from '../sse'
+import { broadcast, broadcastEvent } from '../sse'
 import { viewFor } from '../game/views'
-
-/**
- * POST /game/play
- */
 
 const router = Router()
 
@@ -45,12 +41,12 @@ router.post('/play', (req, res) => {
   console.log('ok on est dans la requete')
   const resultAction: TurnResult = playAction(game, player, action as Action)
   if (!resultAction.turnResolved) {
-    res.status(409).json({ error: 'jsp' })
-    return
+    broadcastEvent('waiting', { waitingFor: resultAction.waitingFor })
+  } else {
+    broadcast(game)
   }
 
-  broadcast(game)
-  res.status(201).json(viewFor(game, player.id))
+  res.status(204).end
 })
 
 export default router
