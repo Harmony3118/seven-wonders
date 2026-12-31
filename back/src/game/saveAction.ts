@@ -28,7 +28,10 @@ function resolveTurn(game: GameSession): TurnResult {
     if (!action) throw new Error('Joueur n a pas joué')
 
     const card: Carte | undefined = game.deck_cartes[game.age].find((c) => c.id === action.choice)
+
     if (!card) throw new Error('Carte choisie inconnue')
+    if (player.selectedCards.some((c) => c.nom === card.nom))
+      throw new Error('Carte déjà dans ton jeu')
 
     player.selectedCards.push(card)
     const idx: number = game.deck_cartes[game.age].indexOf(card)

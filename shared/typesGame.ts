@@ -1,6 +1,7 @@
 export type FrontCard = {
   id: number
   name: string
+  type: string
   color: string
 }
 
