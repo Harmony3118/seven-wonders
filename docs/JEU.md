@@ -34,8 +34,8 @@ Ensuite le jeu consiste à sélectionner une carte parmi un paquet, en affichant
   - [x] Afficher les cartes du paquet
   - [x] Afficher le nom de la carte sélectionnée
   - [x] Afficher le nom/numéro du joueur en cours
-  - [ ] Afficher les cartes déjà sélectionnées ?
-  - [ ] Mise en page générale, agensement
+  - [x] Afficher les cartes déjà sélectionnées
+  - [x] Mise en page générale, agensement
 
 ## V1 - Action des cartes
 
@@ -53,6 +53,12 @@ Ensuite le jeu consiste à sélectionner une carte parmi un paquet, en affichant
   - [ ] Ressources
   - [ ] Boucliers
   - [ ] Pts totaux actuels ?
+  - [ ] Positionnement général
+- [ ] Affichage des cartes
+  - [ ] Types
+  - [ ] Nom
+  - [ ] Ressources
+  - [ ] Gains
 
 ## V2 - Développer sa merveille
 
@@ -63,10 +69,19 @@ Ensuite le jeu consiste à sélectionner une carte parmi un paquet, en affichant
 - [ ] Sélection plateaux
   - [ ] Pour le choix = sélection du plateau par joueur
   - [ ] Pour le choix au hasard
-- [ ] Ajout des pièces
+- [ ] Ajout des pièces de monnaies
 - [ ] Vérification des couts (est-ce qu'on a les ressources ou est ce qu'on a la carte parent)
 
 - [ ] Appliquer les effets des cartes commerces sur la merveille
+- [ ] Affichage général
+  - [ ] Plateau au moment du choix
+  - [ ] Plateau du joueur
+    - [ ] Ressource produite
+    - [ ] Etape de merveilles
+      - [ ] 3 ages
+      - [ ] Ressources à payer
+      - [ ] Gain
+  - [ ] Ressources : pièces
 
 ## V3 - Les échanges
 

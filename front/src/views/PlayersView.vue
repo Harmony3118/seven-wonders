@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted } from 'vue'
-import { RouterLink, useRoute, useRouter } from 'vue-router'
+import { onMounted, onUnmounted } from 'vue'
+import { RouterLink } from 'vue-router'
 import CarteView from '../components/CarteAge.vue'
 import { useGameStore } from '@/stores/game.ts'
 
@@ -10,7 +10,6 @@ onMounted(() => store.connect())
 onUnmounted(() => store.disconnect())
 
 async function test(id: number) {
-  console.log(id)
   await store.sendAction(id)
 }
 </script>
@@ -18,21 +17,26 @@ async function test(id: number) {
 <template>
   <p v-if="!store.connected">Connexion au serveur...</p>
   <div v-if="store.view">
-    <!-- <p>Partie {{ gameSession.id }}</p> -->
     <h1>Joueur {{ store.view.playerId }}</h1>
-    <!-- <h1>Joueur {{ store }}</h1> -->
-    <p>À toi de jouer.</p>
+    <p v-if="store.view.waitingFor == 0">À toi de jouer. (still : {{ store.view.waitingFor }})</p>
+    <p v-else>En attente de {{ store.view.waitingFor }} joueur(s)</p>
 
-    <h2>Carte de l'age ??</h2>
-    <div style="display: flex; flex-wrap: wrap; gap: 0.5em">
-      <CarteView
-        v-for="card in store.view?.handGame"
-        :key="card.id"
-        :card="card"
-        @click="test(card.id)"
-      />
-      <!-- <div v-for="carte in gameSession.deck_cartes[1]" :key="carte.nom">
-      <CarteView :carte="carte" /> -->
+    <div class="boardPlayer">
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5em">
+        <CarteView v-for="card in store.view?.selectedCards" :key="card.id" :card="card" />
+      </div>
+    </div>
+
+    <div class="handDisplay">
+      <h2>Carte de l'age {{ store.view.age }}</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5em">
+        <CarteView
+          v-for="card in store.view?.handGame"
+          :key="card.id"
+          :card="card"
+          @click="test(card.id)"
+        />
+      </div>
     </div>
   </div>
 

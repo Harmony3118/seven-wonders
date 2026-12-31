@@ -1,35 +1,55 @@
-@import './base.css';
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --couleur-fond: #f6f1e7;
+  --couleur-texte: #2b2118;
+  --couleur-accent: #7168af;
+  --couleur-erreur: #b3261e;
+  --espace: 1rem;
+  --rayon: 8px;
+}
+
+body {
+  margin: 0;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
 
 #app {
-  max-width: 1280px;
+  max-width: 40rem;
   margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+  padding: var(--espace);
 }
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: var(--rayon);
+  background: var(--couleur-accent);
+  color: white;
+  font: inherit;
+  cursor: pointer;
 }
 
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
+button:hover:not(:disabled) {
+  filter: brightness(1.5);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button:focus-visible {
+  outline: 3px solid var(--couleur-texte);
+  outline-offset: 2px;
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
-
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
+input[type='range'],
+input[type='checkbox'] {
+  accent-color: var(--couleur-accent);
 }
